@@ -105,7 +105,7 @@ export class GameScene extends Phaser.Scene {
   private hudBonuses!: Phaser.GameObjects.Text;
   private lastFlipSfxTime = 0;
   private ui!: GameUI;
-  private adminPanel!: AdminPanel;
+  private adminPanel?: AdminPanel;
   private paused = false;
   private showMenuOnStart = false;
   private fastBelt = false;
@@ -235,7 +235,9 @@ export class GameScene extends Phaser.Scene {
       this.ui.setCurrentLevel(this.level.id);
     }
 
-    this.adminPanel = new AdminPanel({
+    const showAdmin = new URLSearchParams(window.location.search).get('admin') === '1';
+    if (showAdmin) {
+      this.adminPanel = new AdminPanel({
       onFeedOne: () => this.adminFeedPlate(),
       onSetDanger: () => this.adminSetDanger(),
       onTriggerOvereat: () => this.adminTriggerOvereat(),
@@ -275,15 +277,16 @@ export class GameScene extends Phaser.Scene {
         const hasNext = this.levelIndex + 1 < LEVELS.length;
         this.ui.showWinModal(this.level.id, this.chain.score, this.chain.maxCombo, hasNext);
       },
-      onToggleFastBelt: () => {
-        this.fastBelt = !this.fastBelt;
-        return this.fastBelt;
-      },
-    });
+        onToggleFastBelt: () => {
+          this.fastBelt = !this.fastBelt;
+          return this.fastBelt;
+        },
+      });
+    }
 
     this.events.once('shutdown', () => {
       this.ui.destroy();
-      this.adminPanel.destroy();
+      this.adminPanel?.destroy();
     });
 
     this.input.setDefaultCursor('url("assets/sprites/cursor_chopsticks.png") 0 0, pointer');
