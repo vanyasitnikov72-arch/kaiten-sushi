@@ -376,15 +376,24 @@ export class GameUI {
         ({ lvl }) => lvl.id >= ch.startLevel && lvl.id <= ch.endLevel
       );
 
+      const isAdmin = new URLSearchParams(window.location.search).get('admin') === '1';
       const finalId = LEVELS[LEVELS.length - 1]?.id;
       const levelBtns = chapterLevels
         .map(({ lvl, idx }) => {
           const best = this.progress.bestScores[lvl.id];
+          const isLocked = !isAdmin && lvl.id > this.progress.unlockedLevel;
           const activeClass = idx === currentLevelIndex ? 'active' : '';
           const finalClass = lvl.id === finalId ? 'final' : '';
-          const label = best ? `${best}★` : lvl.id === finalId ? 'Финал' : lvl.name.split(' ')[0];
+          const lockedClass = isLocked ? 'locked' : '';
+          const label = isLocked
+            ? '🔒'
+            : best
+              ? `${best}★`
+              : lvl.id === finalId
+                ? 'Финал'
+                : lvl.name.split(' ')[0];
           return `
-          <button class="kz-lvl-btn ${activeClass} ${finalClass}" data-idx="${idx}">
+          <button class="kz-lvl-btn ${activeClass} ${finalClass} ${lockedClass}" data-idx="${idx}" ${isLocked ? 'disabled' : ''}>
             <span class="kz-lvl-num">${lvl.id === finalId ? `👑 ${lvl.id}` : lvl.id}</span>
             <span class="kz-lvl-best">${label}</span>
           </button>
@@ -538,8 +547,9 @@ export class GameUI {
           (m) => (this.audioSettings.sumoMuted = m)
         );
       } else {
-        backdrop.querySelectorAll('.kz-lvl-btn').forEach((btn) => {
+        backdrop.querySelectorAll('.kz-lvl-btn:not(.locked)').forEach((btn) => {
           btn.addEventListener('click', () => {
+            if ((btn as HTMLButtonElement).disabled) return;
             const idx = Number((btn as HTMLElement).dataset.idx);
             this.hideModal();
             this.callbacks.onSelectLevel(idx);

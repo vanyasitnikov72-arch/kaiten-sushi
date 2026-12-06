@@ -390,6 +390,20 @@
   box-shadow: 0 0 0 2px rgba(232, 184, 75, 0.45);
 }
 
+.kz-lvl-btn.locked {
+  background: linear-gradient(180deg, #dfd2bc 0%, #c8b698 100%);
+  border-color: #6b5340;
+  color: #6b5340;
+  opacity: 0.62;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.kz-lvl-btn.locked:hover {
+  transform: none;
+  border-color: #6b5340;
+}
+
 .kz-lvl-num {
   font-size: 18px;
   display: block;

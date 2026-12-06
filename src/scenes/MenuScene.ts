@@ -12,6 +12,7 @@ export class MenuScene extends Phaser.Scene {
   }
 
   create(): void {
+    document.body.dataset.scene = 'menu';
     // bg_menu.png is rendered full-viewport behind the transparent canvas via CSS object-fit: cover
     // so there are never letterbox bars, while Phaser renders live glows, steam, and sakura on top.
     this.createLanternGlows();
