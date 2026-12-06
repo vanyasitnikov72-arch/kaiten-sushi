@@ -150,7 +150,6 @@ export class GameScene extends Phaser.Scene {
   }
 
   create(): void {
-    document.body.dataset.scene = 'game';
     this.add.image(GAME_WIDTH / 2, GAME_HEIGHT / 2, 'bg_table').setDepth(0);
 
     this.drawConveyorBelt();

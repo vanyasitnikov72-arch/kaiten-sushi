@@ -11,8 +11,8 @@
 
 .kz-btn-bar {
   position: fixed;
-  top: 14px;
-  right: 20px;
+  top: max(12px, calc((100vh - 100vw * 9 / 16) / 2 + 12px));
+  right: max(16px, calc((100vw - 100vh * 16 / 9) / 2 + 16px));
   display: flex;
   gap: 8px;
   pointer-events: auto;
