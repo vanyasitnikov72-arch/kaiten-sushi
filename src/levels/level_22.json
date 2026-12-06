@@ -1,0 +1,177 @@
+{
+  "id": 22,
+  "name": "Вечерний наплыв",
+  "shooterPos": {
+    "x": 976,
+    "y": 825
+  },
+  "sumoPos": {
+    "x": 1540,
+    "y": 740
+  },
+  "plateCount": 91,
+  "initialRolloutCount": 22,
+  "colorCount": 6,
+  "baseSpeed": 118,
+  "maxEatenPlates": 5,
+  "coveredChance": 0.18,
+  "seed": 1022,
+  "controlPoints": [
+    {
+      "x": 0,
+      "y": 194
+    },
+    {
+      "x": 360,
+      "y": 210
+    },
+    {
+      "x": 760,
+      "y": 310
+    },
+    {
+      "x": 1020,
+      "y": 480
+    },
+    {
+      "x": 1280,
+      "y": 760
+    },
+    {
+      "x": 1580,
+      "y": 870
+    },
+    {
+      "x": 1730,
+      "y": 540
+    },
+    {
+      "x": 1520,
+      "y": 220
+    },
+    {
+      "x": 1160,
+      "y": 240
+    },
+    {
+      "x": 860,
+      "y": 510
+    },
+    {
+      "x": 520,
+      "y": 820
+    },
+    {
+      "x": 240,
+      "y": 740
+    },
+    {
+      "x": 280,
+      "y": 460
+    },
+    {
+      "x": 540,
+      "y": 430
+    }
+  ],
+  "mechanics": [
+    {
+      "type": "tunnel",
+      "x": 1520,
+      "y": 220,
+      "angle": 3.1416,
+      "length": 160
+    },
+    {
+      "type": "wall",
+      "x": 1208,
+      "y": 808,
+      "angle": 0.8727,
+      "length": 210
+    },
+    {
+      "type": "wall",
+      "x": 707,
+      "y": 784,
+      "angle": -0.7854,
+      "length": 210
+    },
+    {
+      "type": "bell",
+      "x": 1094,
+      "y": 66,
+      "angle": -0.7854,
+      "length": 210
+    },
+    {
+      "type": "bumper",
+      "x": 1250,
+      "y": 539,
+      "angle": -0.2618,
+      "length": 150
+    }
+  ],
+  "bridges": [
+    {
+      "x": 949,
+      "y": 421,
+      "angle": 2.3218,
+      "bottomRange": [
+        106,
+        142
+      ],
+      "topRange": [
+        386,
+        420
+      ]
+    }
+  ],
+  "decor": [
+    {
+      "key": "prop_tea",
+      "x": 674,
+      "y": 486,
+      "angle": 0.1299
+    },
+    {
+      "key": "prop_ginger",
+      "x": 229,
+      "y": 339,
+      "angle": 0.0579
+    },
+    {
+      "key": "decor_teapot",
+      "x": 1512,
+      "y": 466,
+      "angle": 0.203
+    },
+    {
+      "key": "prop_mat",
+      "x": 889,
+      "y": 142,
+      "angle": 0.2549
+    },
+    {
+      "key": "prop_tea",
+      "x": 852,
+      "y": 116,
+      "angle": 0
+    },
+    {
+      "key": "prop_chopsticks",
+      "x": 897,
+      "y": 181,
+      "angle": 0.2549
+    },
+    {
+      "key": "decor_sakura_cup",
+      "x": 474,
+      "y": 584,
+      "angle": 0.5463
+    }
+  ],
+  "chefPos": {
+    "x": 976,
+    "y": 825
+  }
+}

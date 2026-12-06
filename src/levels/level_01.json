@@ -1,0 +1,148 @@
+{
+  "id": 1,
+  "name": "Уютный старт",
+  "shooterPos": {
+    "x": 946,
+    "y": 579
+  },
+  "plateCount": 45,
+  "initialRolloutCount": 16,
+  "colorCount": 4,
+  "baseSpeed": 78,
+  "maxEatenPlates": 5,
+  "seed": 101,
+  "controlPoints": [
+    {
+      "x": -60,
+      "y": 270
+    },
+    {
+      "x": 300,
+      "y": 250
+    },
+    {
+      "x": 780,
+      "y": 195
+    },
+    {
+      "x": 1380,
+      "y": 195
+    },
+    {
+      "x": 1680,
+      "y": 325
+    },
+    {
+      "x": 1710,
+      "y": 615
+    },
+    {
+      "x": 1530,
+      "y": 870
+    },
+    {
+      "x": 960,
+      "y": 922
+    },
+    {
+      "x": 390,
+      "y": 870
+    },
+    {
+      "x": 225,
+      "y": 630
+    },
+    {
+      "x": 310,
+      "y": 405
+    },
+    {
+      "x": 645,
+      "y": 355
+    },
+    {
+      "x": 1185,
+      "y": 370
+    },
+    {
+      "x": 1385,
+      "y": 530
+    },
+    {
+      "x": 1320,
+      "y": 715
+    }
+  ],
+  "sumoPos": {
+    "x": 1223,
+    "y": 646
+  },
+  "bridges": [],
+  "decor": [
+    {
+      "key": "prop_tea",
+      "x": 428,
+      "y": 509,
+      "angle": -0.0915
+    },
+    {
+      "key": "prop_sake",
+      "x": 808,
+      "y": 748,
+      "angle": 0.2769
+    },
+    {
+      "key": "prop_ginger",
+      "x": 1527,
+      "y": 549,
+      "angle": -0.1059
+    },
+    {
+      "key": "prop_soy_bowl",
+      "x": 1460,
+      "y": 422,
+      "angle": 0.4245
+    },
+    {
+      "key": "decor_sakura_cup",
+      "x": 734,
+      "y": 592,
+      "angle": -0.5827
+    },
+    {
+      "key": "decor_lantern",
+      "x": 476,
+      "y": 759,
+      "angle": 0.0772
+    },
+    {
+      "key": "decor_lantern",
+      "x": 455,
+      "y": 1006,
+      "angle": 0
+    },
+    {
+      "key": "decor_bonsai",
+      "x": 1538,
+      "y": 999,
+      "angle": 0
+    },
+    {
+      "key": "decor_oshibori",
+      "x": 282,
+      "y": 143,
+      "angle": 0
+    },
+    {
+      "key": "decor_fan",
+      "x": 1215,
+      "y": 62,
+      "angle": -0.1047
+    }
+  ],
+  "chefPos": {
+    "x": 946,
+    "y": 579
+  },
+  "coveredChance": 0
+}

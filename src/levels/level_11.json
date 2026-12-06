@@ -1,0 +1,155 @@
+{
+  "id": 11,
+  "name": "Бамбуковая ширма",
+  "shooterPos": {
+    "x": 864,
+    "y": 593
+  },
+  "sumoPos": {
+    "x": 1225,
+    "y": 571
+  },
+  "plateCount": 72,
+  "initialRolloutCount": 18,
+  "colorCount": 5,
+  "baseSpeed": 102,
+  "maxEatenPlates": 5,
+  "coveredChance": 0,
+  "seed": 1011,
+  "controlPoints": [
+    {
+      "x": -60,
+      "y": 240
+    },
+    {
+      "x": 380,
+      "y": 200
+    },
+    {
+      "x": 1020,
+      "y": 185
+    },
+    {
+      "x": 1600,
+      "y": 230
+    },
+    {
+      "x": 1730,
+      "y": 540
+    },
+    {
+      "x": 1560,
+      "y": 870
+    },
+    {
+      "x": 960,
+      "y": 910
+    },
+    {
+      "x": 360,
+      "y": 860
+    },
+    {
+      "x": 220,
+      "y": 570
+    },
+    {
+      "x": 380,
+      "y": 350
+    },
+    {
+      "x": 940,
+      "y": 330
+    },
+    {
+      "x": 1424,
+      "y": 431
+    },
+    {
+      "x": 1544,
+      "y": 609
+    },
+    {
+      "x": 1306,
+      "y": 656
+    }
+  ],
+  "mechanics": [
+    {
+      "type": "wall",
+      "x": 276,
+      "y": 298,
+      "angle": -0.2618,
+      "length": 240
+    },
+    {
+      "type": "wall",
+      "x": 487,
+      "y": 261,
+      "angle": -0.0873,
+      "length": 240
+    },
+    {
+      "type": "wall",
+      "x": 702,
+      "y": 250,
+      "angle": 0,
+      "length": 240
+    }
+  ],
+  "bridges": [],
+  "decor": [
+    {
+      "key": "prop_tea",
+      "x": 281,
+      "y": 98,
+      "angle": -0.2045
+    },
+    {
+      "key": "prop_soy_bowl",
+      "x": 1518,
+      "y": 378,
+      "angle": -0.454
+    },
+    {
+      "key": "prop_chopsticks",
+      "x": 899,
+      "y": 98,
+      "angle": -0.1554
+    },
+    {
+      "key": "decor_fan",
+      "x": 174,
+      "y": 909,
+      "angle": 0.519
+    },
+    {
+      "key": "decor_oshibori",
+      "x": 511,
+      "y": 458,
+      "angle": 0.2165
+    },
+    {
+      "key": "decor_teapot",
+      "x": 583,
+      "y": 706,
+      "angle": -0.2148
+    },
+    {
+      "key": "decor_bonsai",
+      "x": 99,
+      "y": 412,
+      "angle": 0.0679
+    },
+    {
+      "key": "prop_sake",
+      "x": 1369,
+      "y": 285,
+      "angle": 0.354
+    }
+  ],
+  "chefPos": {
+    "x": 864,
+    "y": 593
+  }
+}

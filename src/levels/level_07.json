@@ -1,0 +1,137 @@
+{
+  "id": 7,
+  "name": "Петля дракона",
+  "shooterPos": {
+    "x": 510,
+    "y": 560
+  },
+  "sumoPos": {
+    "x": 119,
+    "y": 447
+  },
+  "plateCount": 64,
+  "initialRolloutCount": 18,
+  "colorCount": 5,
+  "baseSpeed": 96,
+  "maxEatenPlates": 5,
+  "coveredChance": 0,
+  "seed": 1007,
+  "controlPoints": [
+    {
+      "x": 40,
+      "y": 99
+    },
+    {
+      "x": 220,
+      "y": 240
+    },
+    {
+      "x": 620,
+      "y": 210
+    },
+    {
+      "x": 960,
+      "y": 520
+    },
+    {
+      "x": 1240,
+      "y": 850
+    },
+    {
+      "x": 1620,
+      "y": 860
+    },
+    {
+      "x": 1740,
+      "y": 560
+    },
+    {
+      "x": 1600,
+      "y": 250
+    },
+    {
+      "x": 1240,
+      "y": 240
+    },
+    {
+      "x": 960,
+      "y": 520
+    },
+    {
+      "x": 680,
+      "y": 850
+    },
+    {
+      "x": 320,
+      "y": 860
+    },
+    {
+      "x": 157,
+      "y": 580
+    }
+  ],
+  "mechanics": [],
+  "bridges": [
+    {
+      "x": 960,
+      "y": 520,
+      "angle": 2.307,
+      "bottomRange": [
+        120,
+        156
+      ],
+      "topRange": [
+        406,
+        441
+      ]
+    }
+  ],
+  "decor": [
+    {
+      "key": "prop_tea",
+      "x": 302,
+      "y": 537,
+      "angle": 0.3376
+    },
+    {
+      "key": "prop_ginger",
+      "x": 485,
+      "y": 334,
+      "angle": -0.3462
+    },
+    {
+      "key": "prop_soy_bowl",
+      "x": 946,
+      "y": 796,
+      "angle": 0.4803
+    },
+    {
+      "key": "decor_bonsai",
+      "x": 1104,
+      "y": 161,
+      "angle": -0.0344
+    },
+    {
+      "key": "decor_sakura_cup",
+      "x": 716,
+      "y": 549,
+      "angle": 0.2453
+    },
+    {
+      "key": "decor_fan",
+      "x": 636,
+      "y": 728,
+      "angle": 0.2202
+    },
+    {
+      "key": "prop_chopsticks",
+      "x": 882,
+      "y": 952,
+      "angle": -0.2292
+    }
+  ],
+  "chefPos": {
+    "x": 510,
+    "y": 560
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "id": 5,
+  "name": "Остров сушиста",
+  "shooterPos": {
+    "x": 961,
+    "y": 517
+  },
+  "plateCount": 68,
+  "initialRolloutCount": 20,
+  "colorCount": 5,
+  "baseSpeed": 98,
+  "maxEatenPlates": 5,
+  "seed": 505,
+  "controlPoints": [
+    {
+      "x": 1980,
+      "y": 300
+    },
+    {
+      "x": 1590,
+      "y": 180
+    },
+    {
+      "x": 630,
+      "y": 165
+    },
+    {
+      "x": 225,
+      "y": 330
+    },
+    {
+      "x": 210,
+      "y": 750
+    },
+    {
+      "x": 660,
+      "y": 915
+    },
+    {
+      "x": 1410,
+      "y": 900
+    },
+    {
+      "x": 1695,
+      "y": 645
+    },
+    {
+      "x": 1500,
+      "y": 375
+    },
+    {
+      "x": 810,
+      "y": 330
+    },
+    {
+      "x": 465,
+      "y": 480
+    },
+    {
+      "x": 510,
+      "y": 720
+    },
+    {
+      "x": 960,
+      "y": 765
+    },
+    {
+      "x": 1290,
+      "y": 660
+    }
+  ],
+  "sumoPos": {
+    "x": 1287,
+    "y": 543
+  },
+  "bridges": [],
+  "decor": [
+    {
+      "key": "prop_tea",
+      "x": 549,
+      "y": 292,
+      "angle": 0.1093
+    },
+    {
+      "key": "prop_sake",
+      "x": 669,
+      "y": 484,
+      "angle": 0.4351
+    },
+    {
+      "key": "prop_ginger",
+      "x": 1435,
+      "y": 473,
+      "angle": 0.3194
+    },
+    {
+      "key": "prop_chopsticks",
+      "x": 1746,
+      "y": 395,
+      "angle": 0.0128
+    },
+    {
+      "key": "decor_oshibori",
+      "x": 286,
+      "y": 497,
+      "angle": 0.141
+    },
+    {
+      "key": "decor_lantern",
+      "x": 1241,
+      "y": 810,
+      "angle": -0.2532
+    },
+    {
+      "key": "decor_bonsai",
+      "x": 1480,
+      "y": 53,
+      "angle": 0.0175
+    },
+    {
+      "key": "decor_bonsai",
+      "x": 1299,
+      "y": 42,
+      "angle": 0.0175
+    },
+    {
+      "key": "decor_bonsai",
+      "x": 1111,
+      "y": 34,
+      "angle": 0.0175
+    },
+    {
+      "key": "decor_bonsai",
+      "x": 932,
+      "y": 31,
+      "angle": 0.0175
+    },
+    {
+      "key": "decor_bonsai",
+      "x": 751,
+      "y": 37,
+      "angle": 0.0175
+    },
+    {
+      "key": "decor_bonsai",
+      "x": 557,
+      "y": 53,
+      "angle": 0.0175
+    },
+    {
+      "key": "decor_bonsai",
+      "x": 370,
+      "y": 86,
+      "angle": 0.0175
+    },
+    {
+      "key": "decor_bonsai",
+      "x": 185,
+      "y": 159,
+      "angle": 0.0175
+    },
+    {
+      "key": "decor_bonsai",
+      "x": 64,
+      "y": 328,
+      "angle": 0.0175
+    },
+    {
+      "key": "prop_mat",
+      "x": 186,
+      "y": 949,
+      "angle": 0.0175
+    },
+    {
+      "key": "decor_fan",
+      "x": 701,
+      "y": 623,
+      "angle": 0.0175
+    },
+    {
+      "key": "prop_ginger",
+      "x": 1505,
+      "y": 545,
+      "angle": 0.0175
+    }
+  ],
+  "coveredChance": 0,
+  "chefPos": {
+    "x": 961,
+    "y": 517
+  }
+}

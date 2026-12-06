@@ -1,0 +1,124 @@
+{
+  "id": 2,
+  "name": "Змейка сёгуна",
+  "shooterPos": {
+    "x": 951,
+    "y": 717
+  },
+  "plateCount": 52,
+  "initialRolloutCount": 18,
+  "colorCount": 4,
+  "baseSpeed": 84,
+  "maxEatenPlates": 5,
+  "seed": 202,
+  "controlPoints": [
+    {
+      "x": 40,
+      "y": 166
+    },
+    {
+      "x": 240,
+      "y": 210
+    },
+    {
+      "x": 480,
+      "y": 540
+    },
+    {
+      "x": 720,
+      "y": 210
+    },
+    {
+      "x": 960,
+      "y": 540
+    },
+    {
+      "x": 1200,
+      "y": 210
+    },
+    {
+      "x": 1470,
+      "y": 540
+    },
+    {
+      "x": 1710,
+      "y": 300
+    },
+    {
+      "x": 1725,
+      "y": 735
+    },
+    {
+      "x": 1425,
+      "y": 900
+    },
+    {
+      "x": 495,
+      "y": 900
+    },
+    {
+      "x": 210,
+      "y": 720
+    }
+  ],
+  "sumoPos": {
+    "x": 178,
+    "y": 577
+  },
+  "bridges": [],
+  "decor": [
+    {
+      "key": "prop_tea",
+      "x": 717,
+      "y": 546,
+      "angle": -0.4344
+    },
+    {
+      "key": "decor_teapot",
+      "x": 1172,
+      "y": 496,
+      "angle": -0.1657
+    },
+    {
+      "key": "prop_ginger",
+      "x": 996,
+      "y": 247,
+      "angle": 0.0823
+    },
+    {
+      "key": "decor_bonsai",
+      "x": 555,
+      "y": 765,
+      "angle": -0.0375
+    },
+    {
+      "key": "decor_lantern",
+      "x": 607,
+      "y": 144,
+      "angle": 0.1925
+    },
+    {
+      "key": "prop_soy_bowl",
+      "x": 186,
+      "y": 387,
+      "angle": -0.2479
+    },
+    {
+      "key": "prop_chopsticks",
+      "x": 1391,
+      "y": 663,
+      "angle": 0.2435
+    },
+    {
+      "key": "decor_fan",
+      "x": 1287,
+      "y": 776,
+      "angle": -0.1369
+    }
+  ],
+  "coveredChance": 0,
+  "chefPos": {
+    "x": 951,
+    "y": 717
+  }
+}
