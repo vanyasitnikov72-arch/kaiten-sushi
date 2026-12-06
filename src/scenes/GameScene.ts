@@ -20,7 +20,12 @@ import { SplinePath, type SplineIntersection } from '../core/SplinePath';
 import { SUMO_CONFIG } from '../core/SumoManager';
 import { TableDecorManager } from '../core/TableDecorManager';
 import { LEVELS } from '../levels';
-import { registerAdHooks, showInterstitialAd, showRewardedAd } from '../sdk';
+import {
+  initPlatformRuntime,
+  registerAdHooks,
+  showInterstitialAd,
+  showRewardedAd,
+} from '../sdk';
 import { AdminPanel } from '../ui/AdminPanel';
 import { FlipCounter } from '../ui/FlipCounter';
 import { DEFAULT_AUDIO_SETTINGS, GameUI, type AudioSettings } from '../ui/GameUI';
@@ -205,6 +210,23 @@ export class GameScene extends Phaser.Scene {
         this.sound.mute = this.ui.isMuted();
         this.applyBgmVolume();
       },
+    });
+    void initPlatformRuntime();
+
+    // Pikabu Games requirement: auto-pause and mute when browser tab is hidden
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        this.paused = true;
+        this.sound.mute = true;
+        this.applyBgmVolume();
+      } else {
+        this.sound.mute = this.ui.isMuted();
+        this.applyBgmVolume();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    this.events.once('shutdown', () => {
+      document.removeEventListener('visibilitychange', onVisibilityChange);
     });
     this.audioSettings = this.ui.getAudioSettings();
     if (this.showMenuOnStart) {

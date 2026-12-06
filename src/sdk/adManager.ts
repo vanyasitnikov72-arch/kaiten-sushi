@@ -5,6 +5,41 @@ export interface AdAudioPauseHooks {
   onUnmute: () => void;
 }
 
+interface PikabuSDKInstance {
+  gameStarted?: () => void;
+  ads?: {
+    fullscreen?: {
+      canShow: () => Promise<boolean>;
+      show: () => Promise<{ rendered: boolean }>;
+    };
+    rewarded?: {
+      canShow: () => Promise<boolean>;
+      show: () => Promise<{ rendered: boolean; reward?: boolean }>;
+    };
+  };
+}
+
+interface PikabuSDKGlobal {
+  init: () => Promise<PikabuSDKInstance>;
+}
+
+interface GamePushGlobal {
+  ads?: {
+    isRewardedAvailable?: boolean;
+    isFullscreenAvailable?: boolean;
+    showRewarded?: (opts: {
+      onRewarded?: () => void;
+      onClose?: (success?: boolean) => void;
+      onError?: (err: unknown) => void;
+    }) => void;
+    showFullscreen?: (opts: {
+      onOpen?: () => void;
+      onClose?: (success?: boolean) => void;
+      onError?: (err: unknown) => void;
+    }) => void;
+  };
+}
+
 interface YandexSDKLike {
   adv?: {
     showRewardedVideo?: (opts: {
@@ -25,6 +60,8 @@ interface YandexSDKLike {
 
 const INTERSTITIAL_COOLDOWN_MS = 120_000; // 2 minutes
 let lastInterstitialAt = 0;
+let pkbInstance: PikabuSDKInstance | null = null;
+let pkbInitPromise: Promise<PikabuSDKInstance | null> | null = null;
 
 let activeHooks: AdAudioPauseHooks = {
   onPause: () => {},
@@ -37,9 +74,39 @@ export function registerAdHooks(hooks: AdAudioPauseHooks): void {
   activeHooks = hooks;
 }
 
-function getYandexSDK(): YandexSDKLike | null {
-  const w = window as unknown as { ysdk?: YandexSDKLike };
-  return w.ysdk ?? null;
+function getWindowAny(): {
+  PkbSDK?: PikabuSDKGlobal;
+  gp?: GamePushGlobal;
+  ysdk?: YandexSDKLike;
+} {
+  return window as unknown as {
+    PkbSDK?: PikabuSDKGlobal;
+    gp?: GamePushGlobal;
+    ysdk?: YandexSDKLike;
+  };
+}
+
+/**
+ * Initializes Pikabu Games SDK if present and signals gameStarted().
+ * Safe no-op on GitHub Pages, local dev, or when blocked by AdBlock.
+ */
+export async function initPlatformRuntime(): Promise<void> {
+  if (pkbInstance) return;
+  if (!pkbInitPromise) {
+    pkbInitPromise = (async () => {
+      try {
+        const sdkGlobal = getWindowAny().PkbSDK;
+        if (!sdkGlobal?.init) return null;
+        const inst = await sdkGlobal.init();
+        inst.gameStarted?.();
+        pkbInstance = inst;
+        return inst;
+      } catch {
+        return null;
+      }
+    })();
+  }
+  await pkbInitPromise;
 }
 
 function isTestAdsMode(): boolean {
@@ -123,20 +190,75 @@ function showTestAdModal(
 }
 
 /**
- * Shows a rewarded video ad (used for "Green Tea" 2nd chance).
- * Returns true if the reward was granted.
+ * Shows a rewarded video ad (PkbSDK -> GamePush -> Yandex -> ?testAds=1 -> standalone fallback).
  */
-export function showRewardedAd(
+export async function showRewardedAd(
   onReward: () => void,
   onClose?: () => void
 ): Promise<boolean> {
-  return new Promise((resolve) => {
+  if (isTestAdsMode()) {
     beginAdSession();
-    const ysdk = getYandexSDK();
+    return new Promise((resolve) => {
+      showTestAdModal('rewarded', (rewarded) => {
+        if (rewarded) onReward();
+        endAdSession();
+        onClose?.();
+        resolve(rewarded);
+      });
+    });
+  }
 
-    if (ysdk?.adv?.showRewardedVideo) {
+  await initPlatformRuntime();
+
+  // 1. Native Pikabu Games SDK (PkbSDK)
+  if (pkbInstance?.ads?.rewarded) {
+    try {
+      const canShow = await pkbInstance.ads.rewarded.canShow();
+      if (canShow) {
+        beginAdSession();
+        const result = await pkbInstance.ads.rewarded.show();
+        const rewarded = Boolean(result?.reward);
+        if (rewarded) onReward();
+        endAdSession();
+        onClose?.();
+        return rewarded;
+      }
+    } catch {
+      endAdSession();
+    }
+  }
+
+  // 2. GamePush SDK (gp.ads — commonly used for Pikabu Games)
+  const { gp, ysdk } = getWindowAny();
+  if (gp?.ads?.showRewarded && gp.ads.isRewardedAvailable !== false) {
+    beginAdSession();
+    return new Promise((resolve) => {
       let rewarded = false;
-      ysdk.adv.showRewardedVideo({
+      gp.ads!.showRewarded!({
+        onRewarded: () => {
+          rewarded = true;
+          onReward();
+        },
+        onClose: () => {
+          endAdSession();
+          onClose?.();
+          resolve(rewarded);
+        },
+        onError: () => {
+          endAdSession();
+          onClose?.();
+          resolve(false);
+        },
+      });
+    });
+  }
+
+  // 3. Yandex Games SDK
+  if (ysdk?.adv?.showRewardedVideo) {
+    beginAdSession();
+    return new Promise((resolve) => {
+      let rewarded = false;
+      ysdk.adv!.showRewardedVideo!({
         callbacks: {
           onRewarded: () => {
             rewarded = true;
@@ -154,45 +276,85 @@ export function showRewardedAd(
           },
         },
       });
-      return;
-    }
+    });
+  }
 
-    if (isTestAdsMode()) {
-      showTestAdModal('rewarded', (rewarded) => {
-        if (rewarded) onReward();
-        endAdSession();
-        onClose?.();
-        resolve(rewarded);
-      });
-      return;
-    }
-
-    // Direct hosting fallback (GitHub Pages / Pikabu without external SDK): grant reward immediately
-    onReward();
-    endAdSession();
-    onClose?.();
-    resolve(true);
-  });
+  // 4. Standalone hosting fallback (GitHub Pages / AdBlock / no SDK)
+  beginAdSession();
+  onReward();
+  endAdSession();
+  onClose?.();
+  return true;
 }
 
 /**
  * Shows an interstitial ad between levels (rate-limited to at most once every 2 minutes).
  */
-export function showInterstitialAd(onClose?: () => void): Promise<void> {
-  return new Promise((resolve) => {
-    const now = Date.now();
-    if (now - lastInterstitialAt < INTERSTITIAL_COOLDOWN_MS) {
-      onClose?.();
-      resolve();
-      return;
-    }
+export async function showInterstitialAd(onClose?: () => void): Promise<void> {
+  const now = Date.now();
+  if (now - lastInterstitialAt < INTERSTITIAL_COOLDOWN_MS) {
+    onClose?.();
+    return;
+  }
 
+  if (isTestAdsMode()) {
     lastInterstitialAt = now;
     beginAdSession();
-    const ysdk = getYandexSDK();
+    return new Promise((resolve) => {
+      showTestAdModal('interstitial', () => {
+        endAdSession();
+        onClose?.();
+        resolve();
+      });
+    });
+  }
 
-    if (ysdk?.adv?.showFullscreenAdv) {
-      ysdk.adv.showFullscreenAdv({
+  await initPlatformRuntime();
+
+  // 1. Native Pikabu Games SDK (PkbSDK)
+  if (pkbInstance?.ads?.fullscreen) {
+    try {
+      const canShow = await pkbInstance.ads.fullscreen.canShow();
+      if (canShow) {
+        lastInterstitialAt = now;
+        beginAdSession();
+        await pkbInstance.ads.fullscreen.show();
+        endAdSession();
+        onClose?.();
+        return;
+      }
+    } catch {
+      endAdSession();
+    }
+  }
+
+  // 2. GamePush SDK (gp.ads)
+  const { gp, ysdk } = getWindowAny();
+  if (gp?.ads?.showFullscreen && gp.ads.isFullscreenAvailable !== false) {
+    lastInterstitialAt = now;
+    beginAdSession();
+    return new Promise((resolve) => {
+      gp.ads!.showFullscreen!({
+        onClose: () => {
+          endAdSession();
+          onClose?.();
+          resolve();
+        },
+        onError: () => {
+          endAdSession();
+          onClose?.();
+          resolve();
+        },
+      });
+    });
+  }
+
+  // 3. Yandex Games SDK
+  if (ysdk?.adv?.showFullscreenAdv) {
+    lastInterstitialAt = now;
+    beginAdSession();
+    return new Promise((resolve) => {
+      ysdk.adv!.showFullscreenAdv!({
         callbacks: {
           onClose: () => {
             endAdSession();
@@ -206,21 +368,10 @@ export function showInterstitialAd(onClose?: () => void): Promise<void> {
           },
         },
       });
-      return;
-    }
+    });
+  }
 
-    if (isTestAdsMode()) {
-      showTestAdModal('interstitial', () => {
-        endAdSession();
-        onClose?.();
-        resolve();
-      });
-      return;
-    }
-
-    // Direct hosting fallback: continue immediately without console errors
-    endAdSession();
-    onClose?.();
-    resolve();
-  });
+  // 4. Standalone hosting fallback
+  lastInterstitialAt = now;
+  onClose?.();
 }
